@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Timetable</title>
+    {% load static %}
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body class="theme-{{ settings.table_border_style }} {% if settings.compact_mode %}compact-mode{% endif %}">
+    
+    <header class="site-header no-print">
+        <div class="container header-container">
+            <h1>School Timetable</h1>
+            <div class="header-actions">
+                <a href="#" onclick="window.open('https://api.whatsapp.com/send?text=Check%20out%20our%20School%20Timetable:%20' + encodeURIComponent(window.location.href), '_blank'); return false;" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Share</a>
+                <button onclick="window.print()" class="btn-print"><i class="fas fa-print"></i> Print</button>
+                <a href="/dashboard/" class="btn-admin"><i class="fas fa-cog"></i> Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <p>&copy; {% now "Y" %} School Timetable System. Dynamically generated.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

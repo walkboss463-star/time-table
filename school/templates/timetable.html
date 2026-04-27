@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+    {% if not timetable_data %}
+    <div class="empty-state">
+        <div class="empty-icon">📅</div>
+        <h2>No Timetable Available</h2>
+        <p>Please configure timetable data from the admin panel.</p>
+        <a href="/admin/" class="btn-primary">Open Admin Panel</a>
+    </div>
+
+    {% else %}
+    {% for data in timetable_data %}
+    <section class="card">
+
+        <div class="card-header">
+            <h2>Standard {{ data.standard.name }}</h2>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="timetable">
+
+                <thead>
+                    <tr>
+                        <th class="period-col">Period</th>
+                        {% for division in data.divisions %}
+                        <th>Div {{ division.name }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in data.rows %}
+                    <tr>
+                        <td class="period">{{ row.order }}</td>
+
+                        {% for division in data.divisions %}
+                        <td class="cell">
+
+                            {% for div_id, entry in row.cells.items %}
+                            {% if div_id == division.id %}
+
+                            <div class="subject">
+                                {{ entry.subject.name }}
+                            </div>
+
+                            {% if settings.show_value and entry.value %}
+                            <div class="value">
+                                {{ entry.value }}
+                            </div>
+                            {% endif %}
+
+                            {% if settings.show_teacher_name and entry.teacher %}
+                            <div class="teacher">
+                                {{ entry.teacher.name }}
+                            </div>
+                            {% endif %}
+
+                            {% endif %}
+                            {% endfor %}
+
+                        </td>
+                        {% endfor %}
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+    {% endfor %}
+    {% endif %}
+
+</div>
+{% endblock %}

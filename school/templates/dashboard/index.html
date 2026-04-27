@@ -1,0 +1,38 @@
+{% extends 'dashboard/base.html' %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card glass">
+        <div class="stat-value">{{ standard_count }}</div>
+        <div class="stat-label">Standards</div>
+    </div>
+    <div class="stat-card glass">
+        <div class="stat-value">{{ division_count }}</div>
+        <div class="stat-label">Divisions</div>
+    </div>
+    <div class="stat-card glass">
+        <div class="stat-value">{{ subject_count }}</div>
+        <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat-card glass">
+        <div class="stat-value">{{ teacher_count }}</div>
+        <div class="stat-label">Teachers</div>
+    </div>
+    <div class="stat-card glass" style="grid-column: span 2;">
+        <div class="stat-value">{{ timetable_count }}</div>
+        <div class="stat-label">Total Timetable Entries</div>
+    </div>
+</div>
+
+<div class="glass" style="padding: 2rem;">
+    <h3>Quick Actions</h3>
+    <br>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'dashboard_timetable_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Timetable Entry</a>
+        <a href="{% url 'dashboard_teacher_create' %}" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Teacher</a>
+        <a href="{% url 'dashboard_sitesettings_update' %}" class="btn btn-secondary"><i class="fas fa-cog"></i> Adjust Settings</a>
+    </div>
+</div>
+{% endblock %}

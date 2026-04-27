@@ -1,0 +1,43 @@
+{% extends 'dashboard/base.html' %}
+
+{% block page_title %}{{ model_name_plural }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <p>Manage your {{ model_name_plural|lower }} here.</p>
+    <a href="{% url create_url %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add {{ model_name }}</a>
+</div>
+
+<div class="glass table-container">
+    {% if objects_data %}
+    <table>
+        <thead>
+            <tr>
+                {% for field in fields %}
+                <th>{{ field }}</th>
+                {% endfor %}
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for obj in objects_data %}
+            <tr>
+                {% for value in obj.values %}
+                <td>{{ value }}</td>
+                {% endfor %}
+                <td class="actions-cell">
+                    <a href="{% url update_url_name obj.id %}" class="btn btn-sm btn-secondary"><i class="fas fa-edit"></i> Edit</a>
+                    <a href="{% url delete_url_name obj.id %}" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="padding: 3rem; text-align: center; color: var(--text-secondary);">
+        <i class="fas fa-inbox fa-3x" style="margin-bottom: 1rem; opacity: 0.5;"></i>
+        <p>No {{ model_name_plural|lower }} found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
